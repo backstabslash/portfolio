@@ -19,7 +19,7 @@ export default defineConfig({
 
   links: {
     github: 'https://github.com/backstabslash',
-    linkedin: 'https://linkedin.com/in/tymofii-striukov',
+    linkedin: 'https://www.linkedin.com/in/tymofii-striukov/',
     resume: '/cv.pdf',
   },
 
@@ -33,7 +33,10 @@ export default defineConfig({
     { label: 'AI Engineering', items: 'RAG, LLM evals, LLM-as-a-judge, guardrails' },
     { label: 'Languages', items: 'TypeScript, Go, Python, SQL, Bash' },
     { label: 'Stack', items: 'Node, Fastify, React, Electron, MySQL, MongoDB' },
-    { label: 'Platform', items: 'Kubernetes, GitHub Actions, ArgoCD, Helm, AWS, Grafana' },
+    {
+      label: 'Platform',
+      items: 'Kubernetes, GitHub Actions, ArgoCD, Helm, Terraform, AWS, Grafana',
+    },
   ],
 
   projects: [
@@ -63,10 +66,10 @@ export default defineConfig({
     {
       title: 'eb-spending-tracker',
       description:
-        'Personal finance tracker pulling multi-bank transactions via Enable Banking PSD2 API. Telegram summaries and Grafana dashboards.',
+        'Personal finance tracker pulling multi-bank transactions via a PSD2 bank API. Self-hosted on my k3s cluster with Terraform, Vault, Grafana monitoring, and daily S3 backups.',
       image: '/images/spending-tracker.png',
       imageLight: '/images/spending-tracker-light.png',
-      tech: ['TypeScript', 'MongoDB', 'Grafana', 'k3s', 'Helm', 'GitHub Actions'],
+      tech: ['TypeScript', 'k3s', 'Terraform', 'Vault', 'Helm', 'GitHub Actions'],
       github: 'https://github.com/backstabslash/eb-spending-tracker',
       label: 'Open Source',
     },
@@ -123,7 +126,8 @@ export default defineConfig({
 
   contact: {
     heading: "Let's work together",
-    description: 'Open to AI Platform, Developer Productivity, and DevOps roles.',
+    description:
+      'Open to AI Platform, Developer Productivity, and DevOps roles. Based in Tallinn, open to relocating within the EU.',
   },
 
   theme: {
