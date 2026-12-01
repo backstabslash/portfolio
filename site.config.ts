@@ -113,7 +113,7 @@ export default defineConfig({
     {
       title: 'CI/CD & Infrastructure Modernization',
       description:
-        'Migrated testbox pipelines from Jenkins to GitHub Actions, retiring dedicated Jenkins workers and their infrastructure cost. Led a security-driven ArgoCD upgrade across production Kubernetes clusters and rolled out Renovate for Helm chart upgrades.',
+        'Migrated testbox pipelines from Jenkins to GitHub Actions, retiring dedicated Jenkins workers and their infrastructure cost. Led a security-driven ArgoCD upgrade across production Kubernetes clusters, upgraded 6 CI and testbox EKS clusters with Terraform, and rolled out Renovate for Helm chart upgrades.',
       tag: 'Infrastructure',
     },
     {

@@ -114,11 +114,17 @@ const markLight = config.mark?.light ?? config.mark?.dark;
     border: 2px solid var(--border);
   }
 
+  /* centred on the photo's rim at 7:30, matching its border */
   .hero-mark {
     position: absolute;
-    width: 72px;
-    left: -38px;
-    bottom: -12px;
+    width: 52px;
+    left: 6px;
+    bottom: 6px;
+    padding: 6px;
+    box-sizing: border-box;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 2px solid var(--border);
     line-height: 0;
   }
 
@@ -154,9 +160,10 @@ const markLight = config.mark?.light ?? config.mark?.dark;
     }
 
     .hero-mark {
-      width: 44px;
-      left: -24px;
-      bottom: -8px;
+      width: 34px;
+      left: 1px;
+      bottom: 1px;
+      padding: 4px;
     }
   }
 </style>
