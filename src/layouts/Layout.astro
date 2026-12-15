@@ -68,8 +68,8 @@ const ogImage = config.ogImage && new URL(config.ogImage.path, Astro.site).href;
   </head>
   <body>
     <ParticleBackground />
-    <main class="content" style="position:relative;z-index:1;">
+    <div class="content" style="position:relative;z-index:1;">
       <slot />
-    </main>
+    </div>
   </body>
 </html>

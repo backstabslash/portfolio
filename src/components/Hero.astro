@@ -83,6 +83,7 @@ const markLight = config.mark?.light ?? config.mark?.dark;
     letter-spacing: -0.02em;
     margin-bottom: 24px;
     max-width: 800px;
+    text-wrap: balance;
   }
 
   .hero-bio {
@@ -91,14 +92,13 @@ const markLight = config.mark?.light ?? config.mark?.dark;
     max-width: 700px;
     line-height: 1.7;
     margin-bottom: 40px;
-    text-align: justify;
-    -webkit-hyphens: auto;
-    hyphens: auto;
+    text-wrap: pretty;
   }
 
   .hero-ctas {
     display: flex;
     gap: 16px;
+    flex-wrap: wrap;
     align-items: center;
   }
 
@@ -134,7 +134,13 @@ const markLight = config.mark?.light ?? config.mark?.dark;
   }
 
   @media (max-width: 768px) {
+    .hero {
+      min-height: auto;
+      padding-block: 96px 56px;
+    }
+
     .hero-content {
+      gap: 24px;
       flex-direction: column-reverse;
       text-align: center;
     }
@@ -145,13 +151,26 @@ const markLight = config.mark?.light ?? config.mark?.dark;
       align-items: center;
     }
 
+    .hero-label {
+      margin-bottom: 14px;
+      text-wrap: balance;
+    }
+
     .hero-headline {
-      max-width: 100%;
+      font-size: clamp(32px, 9.2vw, 44px);
+      margin-bottom: 16px;
     }
 
     .hero-bio {
-      max-width: 100%;
-      text-align: justify;
+      max-width: 34em;
+      font-size: 16px;
+      line-height: 1.55;
+      margin-bottom: 24px;
+      text-wrap: balance;
+    }
+
+    .hero-ctas {
+      justify-content: center;
     }
 
     .hero-photo {

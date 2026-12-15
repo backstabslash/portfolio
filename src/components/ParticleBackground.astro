@@ -18,17 +18,15 @@
 
 <script is:inline>
   (function () {
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const canvas = document.getElementById('particle-canvas');
-    if (!canvas || reducedMotion) return;
+    if (!canvas) return;
 
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
     const dpr = window.devicePixelRatio || 1;
-    const isMobile = window.innerWidth < 768;
-    const DENSITY = isMobile ? 100 : 200;
-    const CONNECTION_RADIUS = isMobile ? 80 : 120;
+    const mobile = window.matchMedia('(max-width: 768px)');
     const REPULSION_RADIUS = 100;
     const MAX_REPULSION_SPEED = 1.5;
     const BUFFER = 150;
@@ -125,7 +123,7 @@
     }
 
     function particleCount() {
-      return Math.round(DENSITY * (docH / window.innerHeight));
+      return Math.round((mobile.matches ? 70 : 180) * (docH / Math.max(600, window.innerHeight)));
     }
 
     function resize() {
@@ -167,28 +165,14 @@
       }
     }
 
-    function init() {
-      resize();
-      particles.length = 0;
-      var count = particleCount();
-      for (let i = 0; i < count; i++) {
-        particles.push({
-          x: Math.random() * w,
-          y: Math.random() * docH,
-          vx: (Math.random() - 0.5) * 0.4,
-          vy: (Math.random() - 0.5) * 0.4,
-          r: Math.random() * 1.5 + 0.5,
-          alt: Math.random() < 0.3,
-        });
-      }
-    }
-
     function draw() {
       ctx.clearRect(0, 0, w, viewH);
+      if (reducedMotion.matches) return;
       scrollY = window.scrollY;
+      const connectionRadius = mobile.matches ? 80 : 120;
       const dark = isDarkTheme();
-      const lineBaseAlpha = dark ? 0.22 : 0.28;
-      const dotBaseAlpha = dark ? 0.4 : 0.55;
+      const lineBaseAlpha = dark ? 0.2 : 0.16;
+      const dotBaseAlpha = dark ? 0.4 : 0.36;
 
       var visTop = scrollY - BUFFER;
       var visBot = scrollY + viewH + BUFFER;
@@ -242,8 +226,8 @@
           const dx = a.x - b.x;
           const dy = a.y - b.y;
           const dist = Math.sqrt(dx * dx + dy * dy);
-          if (dist < CONNECTION_RADIUS) {
-            const alpha = (1 - dist / CONNECTION_RADIUS) * lineBaseAlpha;
+          if (dist < connectionRadius) {
+            const alpha = (1 - dist / connectionRadius) * lineBaseAlpha;
             const c = a.alt === b.alt ? (a.alt ? accentAlt : accent) : accentMix;
             ctx.beginPath();
             ctx.strokeStyle = rgba(c, alpha);
@@ -271,7 +255,7 @@
         ctx.fill();
       }
 
-      requestAnimationFrame(draw);
+      frame = requestAnimationFrame(draw);
     }
 
     window.addEventListener('resize', resize);
@@ -314,7 +298,12 @@
     });
     bodyObserver.observe(document.body);
 
-    init();
+    let frame;
+    reducedMotion.addEventListener('change', () => {
+      cancelAnimationFrame(frame);
+      draw();
+    });
+    resize();
     draw();
   })();
 </script>

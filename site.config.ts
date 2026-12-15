@@ -30,13 +30,18 @@ export default defineConfig({
 
   skills: [
     { label: 'Coding Agents', items: 'Claude Code, Codex, Pi, MCP, skills & plugins' },
-    { label: 'AI Engineering', items: 'RAG, LLM evals, LLM-as-a-judge, guardrails' },
+    {
+      label: 'AI Engineering',
+      items: 'RAG, vector search, semantic clustering, LLM evals, LLM-as-a-judge, guardrails',
+    },
     { label: 'Languages', items: 'TypeScript, Go, Python, SQL, Bash' },
     { label: 'Stack', items: 'Node, Fastify, React, Electron, MySQL, MongoDB' },
     {
-      label: 'Platform',
-      items: 'Kubernetes, GitHub Actions, ArgoCD, Helm, Terraform, AWS, Grafana',
+      label: 'Infrastructure',
+      items: 'Kubernetes, Docker, AWS, Terraform, Helm, Vault',
     },
+    { label: 'CI/CD & GitOps', items: 'GitHub Actions, Jenkins, Argo CD, Renovate' },
+    { label: 'Observability', items: 'Prometheus, Grafana, Loki' },
   ],
 
   projects: [
@@ -64,6 +69,17 @@ export default defineConfig({
       label: 'Open Source',
     },
     {
+      title: 'murmur',
+      description:
+        "Select text, press a key, and hear it read aloud while each phrase lights up. The voice model runs on your CPU, and it can read your coding agent's last reply.",
+      image: '/images/murmur.png',
+      imageLight: '/images/murmur-light.png',
+      tech: ['Python', 'Qt Quick', 'Kokoro TTS', 'Linux', 'macOS', 'Windows'],
+      github: 'https://github.com/backstabslash/murmur',
+      liveStars: true,
+      label: 'Open Source',
+    },
+    {
       title: 'eb-spending-tracker',
       description:
         'Personal finance tracker pulling multi-bank transactions via a PSD2 bank API. Self-hosted on my k3s cluster with Terraform, Vault, Grafana monitoring, and daily S3 backups.',
@@ -75,52 +91,42 @@ export default defineConfig({
     },
   ],
 
-  projectTeaser: {
-    label: 'In progress',
-    title: '???',
-    description: 'Whatever bugs me next.',
-    prompt: 'git checkout -b next',
-    output: "Switched to a new branch 'next'",
-    tech: ['TBD'],
-    github: 'https://github.com/backstabslash',
-  },
-
   work: [
     {
-      title: 'AI PR Approval Gate',
+      title: 'Automating pull request approvals in production',
       description:
-        'Built end to end and now approving PRs in production. Deterministic risk checks plus an LLM verdict decide whether an AI-reviewed PR can be approved without a human reviewer. Per-repo policies, a kill switch, and a backtest harness that benchmarks prompt and model changes against merged PRs with known outcomes.',
-      tag: 'AI Platform',
+        "Built Pipedrive's AI approval gate from scratch. Combined deterministic risk checks with LLM verdicts, per-repository policies, a kill switch, and backtesting against real merged PRs.",
+      tag: 'AI platform',
     },
     {
-      title: 'Claude Code Plugin Marketplace',
+      title: 'Owning the development environment at Pipedrive',
       description:
-        'Org-wide distribution channel for 30+ versioned AI tooling plugins, including team-owned ones, plus a CLI for sharing Claude configurations across teams. Supported the Pi agent harness through pi-install, an internal npm package with custom extensions, and contributed to the internal MCP gateway.',
-      tag: 'Developer Tooling',
+        'Owned Devbox, giving engineers isolated Kubernetes environments with hot-reload against real dependencies. Built MCP tools that let coding agents diagnose and repair broken environments independently.',
+      tag: 'Developer experience',
     },
     {
-      title: 'AI-Assisted Development Adoption',
+      title: 'Turning nearly a million customer conversations into roadmap decisions',
       description:
-        'Led adoption for 300+ engineers, reaching 90%+ weekly utilization. Designed the curriculum from scratch, delivered 30+ training and pair programming sessions, tracked uptake with an internal usage dashboard, and presented the practices at the CTO All-Hands.',
-      tag: 'Leadership',
+        "Built Voice of Customer's pipeline to extract 200,000+ feedback items and group them into 2,000+ clusters. PMs and engineers use them to prioritize fixes that protect recurring revenue.",
+      tag: 'Applied AI',
     },
     {
-      title: 'Voice of Customer',
+      title: 'Getting 300+ engineers to adopt AI-assisted development',
       description:
-        'RAG-based platform ingesting Intercom chats and Demodesk transcripts. Delivered semantic clustering, root-cause extraction, PII anonymization, and Jira sync, processing 150k+ feedback items into 1600+ clusters that help teams fix issues putting revenue from large customers at risk. Built with Fastify, React, and OpenAI.',
-      tag: 'AI / Full-stack',
+        'Led adoption to 90%+ weekly usage through 30+ hands-on training sessions, pair programming, and an internal usage dashboard. Presented the practices at the CTO All-Hands.',
+      tag: 'Engineering leadership',
     },
     {
-      title: 'CI/CD & Infrastructure Modernization',
+      title: 'Shipping 150+ coding agent plugins across Pipedrive',
       description:
-        'Migrated testbox pipelines from Jenkins to GitHub Actions, retiring dedicated Jenkins workers and their infrastructure cost. Led a security-driven ArgoCD upgrade across production Kubernetes clusters, upgraded 6 CI and testbox EKS clusters with Terraform, and rolled out Renovate for Helm chart upgrades.',
+        'Launched the internal Claude Code marketplace where teams publish and distribute versioned plugins. Built a CLI for sharing configurations and extended support to the Pi agent harness.',
+      tag: 'Developer tooling',
+    },
+    {
+      title: 'Moving CI off Jenkins and upgrading six Kubernetes clusters',
+      description:
+        'Moved testbox CI to GitHub Actions, retired Jenkins workers and upgraded EKS with Terraform. Led a production Argo CD security upgrade, debugged incidents on call and joined disaster recovery drills.',
       tag: 'Infrastructure',
-    },
-    {
-      title: 'DevOps Team Split',
-      description:
-        "Co-led the split of Pipedrive's DevOps team into Developer Productivity and CI/CD, owning the plan from the Developer Productivity side. Decided ownership across 50+ repositories and Jira boards, triaged 100+ production alerts, and divided on-call rotations between the new teams.",
-      tag: 'Leadership',
     },
   ],
 

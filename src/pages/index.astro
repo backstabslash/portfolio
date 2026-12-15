@@ -11,15 +11,18 @@ import config from '../../site.config';
 ---
 
 <Layout title={`${config.name} - ${config.title}`}>
+  <a class="skip-link" href="#main">Skip to content</a>
   <Nav />
-  <Hero />
-  <hr class="divider" />
-  <About />
-  <hr class="divider" />
-  <Projects />
-  <hr class="divider" />
-  <Work />
-  <hr class="divider" />
-  <Contact />
+  <main id="main" tabindex="-1">
+    <Hero />
+    <hr class="divider" />
+    <About />
+    <hr class="divider" />
+    <Work />
+    <hr class="divider" />
+    <Projects />
+    <hr class="divider" />
+    <Contact />
+  </main>
   <Footer />
 </Layout>

@@ -66,8 +66,34 @@
   color-scheme: dark;
 }
 
-html {
-  scroll-behavior: smooth;
+a,
+button {
+  scroll-margin-top: 84px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+:is(a, button):focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.skip-link {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  z-index: 101;
+  background: var(--bg);
+  padding: 10px 16px;
+  transform: translateY(-150%);
+}
+
+.skip-link:focus {
+  transform: none;
 }
 
 body {

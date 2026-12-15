@@ -2,7 +2,7 @@
 
 ---
 
-<button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme">
+<button id="theme-toggle" class="theme-toggle" aria-label="Dark mode" aria-pressed="false">
   <svg
     class="icon-sun"
     xmlns="http://www.w3.org/2000/svg"
@@ -47,7 +47,7 @@
     border: none;
     color: var(--text-secondary);
     cursor: pointer;
-    padding: 8px;
+    padding: 13px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -80,12 +80,15 @@
 </style>
 
 <script is:inline>
-  document.getElementById('theme-toggle').addEventListener('click', () => {
+  const themeToggle = document.getElementById('theme-toggle');
+  themeToggle.setAttribute('aria-pressed', document.documentElement.dataset.theme === 'dark');
+  themeToggle.addEventListener('click', () => {
     const html = document.documentElement;
     html.classList.add('theme-switching');
     const current = html.getAttribute('data-theme');
     const next = current === 'dark' ? 'light' : 'dark';
     html.setAttribute('data-theme', next);
+    themeToggle.setAttribute('aria-pressed', next === 'dark');
     localStorage.setItem('theme', next);
     requestAnimationFrame(() => {
       requestAnimationFrame(() => {

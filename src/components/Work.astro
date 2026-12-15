@@ -2,83 +2,69 @@
 import config from '../../site.config';
 ---
 
-<section id="work">
-  <h2 class="section-label"><span>[</span> Professional Work <span>]</span></h2>
-  <div class="work-grid">
+<section tabindex="-1" id="work">
+  <h2 class="section-label"><span>[</span> Selected Work <span>]</span></h2>
+  <div class="work-list">
     {
       config.work.map((item) => (
-        <div class="work-card">
-          <div class="work-info">
-            <h3>{item.title}</h3>
-            <p>{item.description}</p>
-          </div>
-          <div class="work-tag">{item.tag}</div>
-        </div>
+        <article>
+          <div class="topic">{item.tag}</div>
+          <h3>{item.title}</h3>
+          <p>{item.description}</p>
+        </article>
       ))
     }
   </div>
 </section>
 
 <style>
-  .work-grid {
-    display: grid;
-    gap: 16px;
-  }
-
-  .work-card {
-    background: var(--card);
+  .work-list {
+    background: color-mix(in srgb, var(--card) 94%, transparent);
     border: 1px solid var(--border);
-    padding: 28px 32px;
+    padding-inline: clamp(20px, 3vw, 36px);
+  }
+
+  article + article {
+    border-top: 1px solid var(--border);
+  }
+
+  article {
     display: grid;
-    grid-template-columns: 1fr auto;
-    gap: 24px;
-    align-items: center;
-    transition:
-      background 0.25s,
-      border-color 0.25s;
+    gap: 12px;
+    padding-block: clamp(24px, 3vw, 36px);
   }
 
-  .work-card:hover {
-    background: var(--card-hover);
-    border-color: var(--border-hover);
-  }
-
-  .work-info h3 {
-    font-size: 17px;
-    font-weight: 600;
-    margin-bottom: 6px;
-  }
-
-  .work-info p {
-    font-size: 14px;
-    color: var(--text-secondary);
-    line-height: 1.6;
-    text-align: justify;
-    -webkit-hyphens: auto;
-    hyphens: auto;
-  }
-
-  .work-tag {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    color: var(--text-tertiary);
-    letter-spacing: 0.06em;
+  .topic {
+    font: 12px/1.4 var(--font-mono);
+    letter-spacing: 0.08em;
     text-transform: uppercase;
-    white-space: nowrap;
-    padding: 6px 14px;
-    border: 1px solid var(--border);
-    min-width: 160px;
-    text-align: center;
+    color: var(--accent);
   }
 
-  @media (max-width: 768px) {
-    .work-card {
-      grid-template-columns: 1fr;
-      padding: 24px;
+  h3 {
+    font-size: clamp(22px, 2.15vw, 26px);
+    line-height: 1.18;
+    letter-spacing: -0.025em;
+    font-weight: 600;
+    text-wrap: balance;
+  }
+
+  p {
+    color: var(--text-secondary);
+    text-wrap: pretty;
+    line-height: 1.65;
+  }
+
+  @media (min-width: 800px) {
+    article {
+      grid-template-columns: 2fr 3fr;
+      grid-template-rows: auto 1fr;
+      column-gap: 6%;
     }
 
-    .work-tag {
-      justify-self: start;
+    p {
+      grid-area: 1 / 2 / 3;
+      align-self: center;
     }
   }
 </style>

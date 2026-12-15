@@ -30,13 +30,14 @@ const projects = await Promise.all(
 );
 ---
 
-<section id="projects">
+<section tabindex="-1" id="projects">
   <h2 class="section-label"><span>[</span> Projects <span>]</span></h2>
   <div class="projects-grid">
     {
       projects.map((project) => (
         <a
           href={project.url ?? project.github}
+          aria-label={project.url ? `Visit ${project.title}` : `${project.title} on GitHub`}
           target="_blank"
           rel="noopener noreferrer"
           class="project-card"
@@ -45,7 +46,7 @@ const projects = await Promise.all(
             <Image
               class:list={{ 'shot-dark': project.imageLight }}
               src={resolveImage(project.image)}
-              alt={project.title}
+              alt=""
               widths={[524, 1048]}
               formats={['avif', 'webp']}
               loading="lazy"
@@ -55,7 +56,7 @@ const projects = await Promise.all(
               <Image
                 class="shot-light"
                 src={resolveImage(project.imageLight)}
-                alt={project.title}
+                alt=""
                 widths={[524, 1048]}
                 formats={['avif', 'webp']}
                 loading="lazy"
@@ -86,6 +87,7 @@ const projects = await Promise.all(
       teaser && (
         <a
           href={teaser.github}
+          aria-label={`${teaser.title} on GitHub`}
           target="_blank"
           rel="noopener noreferrer"
           class="project-card project-teaser"
@@ -143,7 +145,12 @@ const projects = await Promise.all(
   .project-card:hover {
     background: var(--card-hover);
     border-color: var(--border-hover);
-    transform: translateY(-2px);
+  }
+
+  @media (prefers-reduced-motion: no-preference) and (hover: hover) {
+    .project-card:hover {
+      transform: translateY(-2px);
+    }
   }
 
   .project-card::before {
@@ -253,9 +260,7 @@ const projects = await Promise.all(
     line-height: 1.65;
     min-height: 3.3em;
     margin-bottom: 16px;
-    text-align: justify;
-    -webkit-hyphens: auto;
-    hyphens: auto;
+    text-wrap: pretty;
   }
 
   .project-tech {

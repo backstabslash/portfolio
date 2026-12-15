@@ -10,7 +10,13 @@ import config from '../../site.config';
     }
   </a>
 
-  <button class="nav-mobile-toggle" id="nav-toggle" aria-label="Toggle menu">
+  <button
+    class="nav-mobile-toggle"
+    id="nav-toggle"
+    aria-label="Menu"
+    aria-expanded="false"
+    aria-controls="nav-links"
+  >
     <span></span>
     <span></span>
     <span></span>
@@ -18,8 +24,8 @@ import config from '../../site.config';
 
   <div class="nav-links" id="nav-links">
     <a href="#about">About</a>
-    <a href="#projects">Projects</a>
     <a href="#work">Work</a>
+    <a href="#projects">Projects</a>
     <a href="#contact">Contact</a>
     <ThemeToggle />
     {
@@ -140,16 +146,21 @@ import config from '../../site.config';
     .nav-links {
       display: none;
       position: absolute;
-      inset: 0;
+      inset: 60px 0 0;
+      overflow-y: auto;
+      padding-block: 12px;
       z-index: 1;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      gap: 32px;
+      justify-content: safe center;
+      gap: clamp(0px, 8dvh - 26px, 28px);
       background: var(--bg);
     }
 
     .nav-links a {
+      display: grid;
+      place-items: center;
+      min-height: 44px;
       font-size: 18px;
     }
   }
@@ -167,13 +178,23 @@ import config from '../../site.config';
     display: flex;
   }
 
-  .nav-mobile-toggle.active span:nth-child(1) {
+  @media (min-width: 480px) and (max-width: 768px) and (max-height: 400px) {
+    .nav.menu-open .nav-links {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      justify-items: center;
+      align-content: safe center;
+      gap: 12px;
+    }
+  }
+
+  .nav.menu-open .nav-mobile-toggle span:nth-child(1) {
     transform: rotate(45deg) translate(5px, 5px);
   }
-  .nav-mobile-toggle.active span:nth-child(2) {
+  .nav.menu-open .nav-mobile-toggle span:nth-child(2) {
     opacity: 0;
   }
-  .nav-mobile-toggle.active span:nth-child(3) {
+  .nav.menu-open .nav-mobile-toggle span:nth-child(3) {
     transform: rotate(-45deg) translate(5px, -5px);
   }
 </style>
@@ -185,18 +206,32 @@ import config from '../../site.config';
     const links = document.getElementById('nav-links');
     if (!nav || !toggle || !links) return;
 
-    toggle.addEventListener('click', () => {
-      nav.classList.toggle('menu-open');
-      toggle.classList.toggle('active');
-      document.body.style.overflow = nav.classList.contains('menu-open') ? 'hidden' : '';
-    });
+    const mobile = window.matchMedia('(max-width: 768px)');
 
-    links.querySelectorAll('a[href^="#"]').forEach((link) => {
+    function setMenu(open) {
+      nav.classList.toggle('menu-open', open);
+      toggle.setAttribute('aria-expanded', String(open));
+      document.body.style.overflow = open ? 'hidden' : '';
+      document.querySelectorAll('.skip-link, main, footer').forEach((element) => {
+        element.inert = open;
+      });
+    }
+
+    toggle.addEventListener('click', () => setMenu(!nav.classList.contains('menu-open')));
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && nav.classList.contains('menu-open')) {
+        setMenu(false);
+        toggle.focus();
+      }
+    });
+    links.querySelectorAll('a').forEach((link) => {
       link.addEventListener('click', () => {
-        nav.classList.remove('menu-open');
-        toggle.classList.remove('active');
-        document.body.style.overflow = '';
+        if (!nav.classList.contains('menu-open')) return;
+        setMenu(false);
+        if (link.hash) document.querySelector(link.hash)?.focus({ preventScroll: true });
+        else toggle.focus();
       });
     });
+    mobile.addEventListener('change', () => setMenu(false));
   })();
 </script>
