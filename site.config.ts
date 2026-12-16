@@ -71,10 +71,10 @@ export default defineConfig({
     {
       title: 'murmur',
       description:
-        "Select text, press a key, and hear it read aloud while each phrase lights up. The voice model runs on your CPU, and it can read your coding agent's last reply.",
+        "Reads selected text, web articles, PDFs and your coding agent's replies aloud, lighting up each phrase as it goes. Skim or save long reads and sync them to your own S3 bucket. The voice runs on your CPU.",
       image: '/images/murmur.png',
       imageLight: '/images/murmur-light.png',
-      tech: ['Python', 'Qt Quick', 'Kokoro TTS', 'Linux', 'macOS', 'Windows'],
+      tech: ['Python', 'Qt', 'Kokoro TTS', 'S3', 'Linux', 'macOS', 'Windows'],
       github: 'https://github.com/backstabslash/murmur',
       liveStars: true,
       label: 'Open Source',
