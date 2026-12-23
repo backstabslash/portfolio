@@ -12,8 +12,8 @@ test.describe('portfolio smoke tests', () => {
 
   test('link preview image and sitemap resolve', async ({ page, request }) => {
     const ogImage = await page.locator('meta[property="og:image"]').getAttribute('content');
-    expect(ogImage).toBe(new URL('/og.png', 'https://backstabslash.com').href);
-    expect((await request.get('/og.png')).ok()).toBe(true);
+    expect(ogImage).toBe('https://backstabslash.com/og.png?v=2');
+    expect((await request.get('/og.png?v=2')).ok()).toBe(true);
     expect(await (await request.get('/sitemap.xml')).text()).toContain('<urlset');
   });
 
@@ -46,13 +46,11 @@ test.describe('portfolio smoke tests', () => {
     await expect(projects).toBeInViewport();
   });
 
-  test('particle canvas exists', async ({ page }) => {
-    const canvas = page.locator('#particle-canvas');
-    await expect(canvas).toBeAttached();
-    const box = await canvas.boundingBox();
-    expect(box).not.toBeNull();
-    expect(box!.width).toBeGreaterThan(0);
-    expect(box!.height).toBeGreaterThan(0);
+  test('logo scrolls back to the top', async ({ page }) => {
+    await page.locator('#contact').scrollIntoViewIfNeeded();
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(100);
+    await page.click('.nav-logo');
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
   });
 
   test('project cards link to github', async ({ page }) => {
@@ -96,6 +94,17 @@ test('mobile menu isolates the page, closes on Escape and follows section links'
   await expect(page.locator('main')).toHaveJSProperty('inert', false);
 });
 
+test('the contact button on phones lands with its heading below the header', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  await page.locator('.hero .btn-primary').click();
+  await expect(page.locator('#contact')).toBeInViewport();
+  const header = await page.locator('#nav').boundingBox();
+  const heading = await page.locator('#contact h2').boundingBox();
+  expect(heading!.y).toBeGreaterThanOrEqual(header!.y + header!.height);
+});
+
 test('landscape navigation fits and resizing releases the page', async ({ page }) => {
   await page.setViewportSize({ width: 740, height: 320 });
   await page.goto('/');
@@ -107,4 +116,52 @@ test('landscape navigation fits and resizing releases the page', async ({ page }
   await expect(page.locator('body')).not.toHaveCSS('overflow-y', 'hidden');
   await expect(page.locator('main')).toHaveJSProperty('inert', false);
   await expect(page.locator('#nav-toggle')).toHaveAttribute('aria-expanded', 'false');
+});
+
+test('the penguin can be changed, undone, and put back from the footer', async ({ page }) => {
+  const { penguin } = config;
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  const toggle = page.locator('#penguin-toggle');
+  const panel = page.locator('#penguin-panel');
+  const canvas = page.locator('#penguin-canvas');
+  const message = page.locator('#penguin-message');
+  const stones = page.getByRole('button', { name: /^stones/ });
+  await expect(panel).toBeHidden();
+  await expect(toggle).toHaveAccessibleName(penguin.button.closed);
+
+  await toggle.click();
+  await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+  await expect(message).toHaveText(penguin.opened);
+  await stones.click();
+  await expect(message).toHaveText(penguin.changes.stones);
+  await expect(canvas).toHaveAccessibleName(/three stones/);
+  await stones.click();
+  await expect(message).toHaveText(penguin.undone.stones);
+  await expect(canvas).toHaveAccessibleName(/one stone/);
+
+  await stones.click();
+  await page.keyboard.press('Escape');
+  await expect(panel).toBeHidden();
+  await expect(toggle).toBeFocused();
+  await expect(toggle).toHaveAccessibleName(penguin.button.touched);
+
+  await page.locator('#contact').scrollIntoViewIfNeeded();
+  await expect(page.locator('#contact #penguin-canvas')).toBeVisible();
+  await page.getByRole('button', { name: 'Put it back' }).click();
+  await expect(canvas).toHaveAccessibleName(/one stone/);
+  await expect(page.locator('#penguin-status')).toHaveText(penguin.status.restored);
+});
+
+test('the page works without WebGL', async ({ page }) => {
+  await page.addInitScript(() => {
+    HTMLCanvasElement.prototype.getContext = () => null;
+  });
+  const errors: Error[] = [];
+  page.on('pageerror', (error) => errors.push(error));
+  await page.goto('/');
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  await expect(page.locator('#penguin-dock')).toBeHidden();
+  await expect(page.locator('#hero-stage')).toBeHidden();
+  expect(errors).toEqual([]);
 });

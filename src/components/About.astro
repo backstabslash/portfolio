@@ -3,12 +3,48 @@ import { Image } from 'astro:assets';
 import config from '../../site.config';
 import { resolveImage } from '../lib/images';
 
-const paragraphs = config.about.text.split('\n\n');
+const projectUrls = new Map(config.projects.map((p) => [p.title, p.url ?? p.github]));
+const projectTitles = [...projectUrls.keys()].map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+const titlePattern = new RegExp(`\\b(${projectTitles.join('|')})\\b`);
+
+// Splitting on a capture group keeps the project names, so they can become links
+const paragraphs = config.about.text.split('\n\n').map((p) => p.split(titlePattern));
 ---
 
 <section tabindex="-1" id="about">
   <h2 class="section-label"><span>[</span> About <span>]</span></h2>
   <div class="about-grid">
+    <div class="about-text">
+      {config.about.headline && <h3>{config.about.headline}</h3>}
+      {
+        paragraphs.map((parts) => (
+          <p>
+            {parts.map((part) =>
+              projectUrls.has(part) ? (
+                <a
+                  href={projectUrls.get(part)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  set:text={part}
+                />
+              ) : (
+                part
+              ),
+            )}
+          </p>
+        ))
+      }
+      <dl class="skills">
+        {
+          config.skills.map((skill) => (
+            <div class="skill-row">
+              <dt>{skill.label}</dt>
+              <dd>{skill.items}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
     <div class="about-image">
       <Image
         src={resolveImage(config.about.image)}
@@ -18,81 +54,109 @@ const paragraphs = config.about.text.split('\n\n');
         loading="lazy"
       />
     </div>
-    <div class="about-text">
-      {paragraphs.map((p) => <p>{p}</p>)}
-      <dl class="skills">
-        {
-          config.skills.map((skill) => (
-            <div class="skill-row">
-              <dt>{skill.label}</dt>
-              <dd>
-                {skill.items.split(', ').map((item) => (
-                  <span>{item}</span>
-                ))}
-              </dd>
-            </div>
-          ))
-        }
-      </dl>
-    </div>
   </div>
 </section>
 
 <style>
   .about-grid {
     display: grid;
-    grid-template-columns: 1fr 1.8fr;
+    grid-template-columns: 1.8fr 1fr;
     gap: 64px;
-    align-items: center;
+  }
+
+  .about-image {
+    position: relative;
+    margin: 0 14px 14px 0;
+  }
+
+  .about-image::before {
+    /* Two backslash gratings with slightly different pitch beat into a moiré */
+    --grating-a: repeating-linear-gradient(
+      45deg,
+      color-mix(in srgb, var(--accent) 30%, transparent) 0 1px,
+      transparent 1px 6px
+    );
+    --grating-b: repeating-linear-gradient(
+      49deg,
+      color-mix(in srgb, var(--accent) 30%, transparent) 0 1px,
+      transparent 1px 6.5px
+    );
+    content: '';
+    position: absolute;
+    inset: 14px -14px -14px 14px;
+    background: var(--grating-a), var(--grating-b);
+    border-radius: 22px;
   }
 
   .about-image img {
+    position: absolute;
+    inset: 0;
     width: 100%;
-    aspect-ratio: 4 / 5;
+    height: 100%;
     object-fit: cover;
+    object-position: 62% 50%;
     border: 1px solid var(--border);
+    border-radius: 22px;
+  }
+
+  .about-text h3 {
+    font-family: var(--font-display);
+    font-size: clamp(34px, 4vw, 48px);
+    font-weight: 400;
+    line-height: 1.05;
+    letter-spacing: -0.015em;
+    margin-bottom: 20px;
+    text-wrap: balance;
   }
 
   .about-text p {
     color: var(--text-secondary);
     font-size: 16px;
-    line-height: 1.75;
-    margin-bottom: 16px;
+    line-height: 1.7;
+    margin-bottom: 12px;
+    text-wrap: pretty;
+  }
+
+  .about-text a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+
+  .about-text a:hover {
+    text-decoration-thickness: 2px;
   }
 
   .skills {
     display: grid;
-    gap: 14px;
-    margin-top: 32px;
+    grid-template-columns: max-content 1fr;
+    gap: 7px 24px;
+    margin-top: 36px;
+    font-size: 14.5px;
+    line-height: 1.5;
   }
 
   .skill-row {
     display: grid;
-    grid-template-columns: 150px 1fr;
-    gap: 16px;
-    align-items: baseline;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
   }
 
   .skill-row dt {
-    font-family: var(--font-mono);
-    font-size: 12px;
+    font-weight: 600;
     color: var(--accent);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
   }
 
   .skill-row dd {
-    display: flex;
-    flex-wrap: wrap;
-    font-size: 15px;
     color: var(--text-secondary);
-    line-height: 1.6;
   }
 
-  .skill-row span:not(:last-child)::after {
-    content: '/';
-    margin: 0 10px;
-    color: var(--text-tertiary);
+  @media (max-width: 1024px) {
+    .about-image {
+      aspect-ratio: 4 / 5;
+      align-self: center;
+    }
   }
 
   @media (max-width: 768px) {
@@ -101,13 +165,24 @@ const paragraphs = config.about.text.split('\n\n');
       gap: 32px;
     }
 
-    .skills {
-      gap: 20px;
+    .about-image {
+      order: -1;
+      align-self: auto;
     }
 
-    .skill-row {
+    .skills {
       grid-template-columns: 1fr;
-      gap: 8px;
+      row-gap: 12px;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .about-text p {
+      text-align: justify;
+      text-wrap: wrap;
+      hyphens: auto;
+      -webkit-hyphens: auto;
+      hyphenate-limit-chars: 7 3 3;
     }
   }
 </style>

@@ -1,6 +1,5 @@
 ---
 import '../styles/global.css';
-import ParticleBackground from '../components/ParticleBackground.astro';
 import { themeCss } from '../lib/theme';
 import config from '../../site.config';
 
@@ -34,6 +33,13 @@ const ogImage = config.ogImage && new URL(config.ogImage.path, Astro.site).href;
       type="font/woff2"
       crossorigin
     />
+    <link
+      rel="preload"
+      href="/fonts/faculty-glyphic-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
     <meta name="description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
@@ -52,9 +58,9 @@ const ogImage = config.ogImage && new URL(config.ogImage.path, Astro.site).href;
     }
     <meta name="twitter:card" content={config.ogImage ? 'summary_large_image' : 'summary'} />
     <title>{title}</title>
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png?v=2" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" />
     <style set:html={themeCss(theme)}></style>
     <script is:inline>
       (function () {
@@ -67,9 +73,6 @@ const ogImage = config.ogImage && new URL(config.ogImage.path, Astro.site).href;
     </script>
   </head>
   <body>
-    <ParticleBackground />
-    <div class="content" style="position:relative;z-index:1;">
-      <slot />
-    </div>
+    <slot />
   </body>
 </html>

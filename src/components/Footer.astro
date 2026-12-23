@@ -5,24 +5,85 @@ const year = new Date().getFullYear();
 ---
 
 <footer class="footer">
-  <span>// EOF - {config.name}, {year}</span>
+  <span>{config.name}, {year}</span>
+  <span class="penguin-line">
+    <span id="penguin-status">{config.penguin.status.untouched}</span>
+    <button type="button" id="penguin-restore" class="btn-secondary restore" hidden>
+      Put it back
+    </button>
+  </span>
 </footer>
 
 <style>
   .footer {
-    padding: 32px 48px;
-    border-top: 1px solid var(--border);
-    max-width: var(--max-width);
+    max-width: min(1104px, 100% - 96px);
+    min-height: 76px;
     margin: 0 auto;
-    font-family: var(--font-mono);
-    font-size: 13px;
-    color: var(--text-tertiary);
-    text-align: center;
+    padding-block: 14px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 24px;
+    font-size: 15px;
+    line-height: 1.4;
+    color: var(--text-secondary);
+  }
+
+  .penguin-line {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  #penguin-status {
+    outline: none;
+    text-wrap: balance;
+  }
+
+  .restore.btn-secondary {
+    min-height: 40px;
+    padding: 0 18px 4px;
+    font-size: 14px;
+  }
+
+  .restore[hidden] {
+    display: none;
   }
 
   @media (max-width: 768px) {
     .footer {
-      padding: 24px;
+      max-width: calc(100% - 48px);
+    }
+  }
+
+  /* phones: keep the height, so nothing above moves when the line or the button changes */
+  @media (max-width: 600px) {
+    .footer {
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 4px;
+      padding-block: 18px 16px;
+      text-align: center;
+    }
+
+    .penguin-line {
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    #penguin-status {
+      min-height: 2.8em;
+    }
+
+    .restore.btn-secondary {
+      min-height: 44px;
+    }
+
+    .restore:global(.hold)[hidden] {
+      display: inline-grid;
+      visibility: hidden;
     }
   }
 </style>

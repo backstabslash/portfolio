@@ -5,6 +5,7 @@ const validConfig = {
   name: 'Test User',
   title: 'Software Engineer',
   headline: 'Building great software',
+  intro: 'Builds things.',
   bio: 'A software engineer who builds things.',
   profileImage: '/images/profile.jpg',
   email: 'test@example.com',
@@ -38,6 +39,32 @@ const validConfig = {
     heading: 'Get in touch',
     description: 'Open to new opportunities.',
   },
+  penguin: {
+    button: { closed: 'Closed', open: 'Open', touched: 'Touched' },
+    opened: 'Opened.',
+    reset: 'Back.',
+    changes: {
+      replicas: 'a',
+      stones: 'b',
+      eyes: 'c',
+      visible: 'd',
+      gravity: 'e',
+      upright: 'f',
+    },
+    undone: {
+      replicas: 'a',
+      stones: 'b',
+      eyes: 'c',
+      visible: 'd',
+      gravity: 'e',
+      upright: 'f',
+    },
+    status: {
+      untouched: 'Untouched.',
+      changed: ['1', '2', '3', '4', '5', '6'],
+      restored: 'Restored.',
+    },
+  },
   theme: {
     dark: {
       bg: '#0a0a0f',
@@ -50,7 +77,7 @@ const validConfig = {
       textSecondary: '#9898a6',
       textTertiary: '#6a6a78',
       accent: '#10b981',
-      accentAlt: '#f0595e',
+      moss: '#10b981',
     },
     light: {
       bg: '#f5f5f0',
@@ -63,7 +90,7 @@ const validConfig = {
       textSecondary: '#5a5a65',
       textTertiary: '#8a8a95',
       accent: '#2563eb',
-      accentAlt: '#c22f3a',
+      moss: '#10b981',
     },
   },
 };
@@ -173,18 +200,11 @@ describe('siteConfigSchema', () => {
     expect(result.success).toBe(false);
   });
 
-  it('accepts a mark with only a dark variant', () => {
+  it('requires a penguin status line for each number of changes', () => {
+    const { penguin } = validConfig;
     const result = siteConfigSchema.safeParse({
       ...validConfig,
-      mark: { dark: '/brand/mark.svg' },
-    });
-    expect(result.success).toBe(true);
-  });
-
-  it('rejects a mark that is not an SVG site path', () => {
-    const result = siteConfigSchema.safeParse({
-      ...validConfig,
-      mark: { dark: '/brand/mark.png' },
+      penguin: { ...penguin, status: { ...penguin.status, changed: ['1', '2'] } },
     });
     expect(result.success).toBe(false);
   });

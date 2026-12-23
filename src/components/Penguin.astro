@@ -1,0 +1,11 @@
+---
+import model from '../penguin/model.js?raw';
+import shaders from '../penguin/shaders.js?raw';
+import renderer from '../penguin/renderer.js?raw';
+import controls from '../penguin/controls.js?raw';
+
+// One inline script: the files share a scope and add no globals
+const script = `(() => {\n${[model, shaders, renderer, controls].join('\n')}\nstartPenguin();\n})();`;
+---
+
+<script is:inline set:html={script} />

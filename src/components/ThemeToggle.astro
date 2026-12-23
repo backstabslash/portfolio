@@ -1,53 +1,33 @@
 ---
-
+const lines = [2.2, 5.7, 9.2, 12.7, 16.2, 19.7];
 ---
 
 <button id="theme-toggle" class="theme-toggle" aria-label="Dark mode" aria-pressed="false">
-  <svg
-    class="icon-sun"
-    xmlns="http://www.w3.org/2000/svg"
-    width="18"
-    height="18"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    stroke-width="2"
-    stroke-linecap="round"
-    stroke-linejoin="round"
-  >
-    <circle cx="12" cy="12" r="5"></circle>
-    <line x1="12" y1="1" x2="12" y2="3"></line>
-    <line x1="12" y1="21" x2="12" y2="23"></line>
-    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-    <line x1="1" y1="12" x2="3" y2="12"></line>
-    <line x1="21" y1="12" x2="23" y2="12"></line>
-    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-  </svg>
-  <svg
-    class="icon-moon"
-    xmlns="http://www.w3.org/2000/svg"
-    width="18"
-    height="18"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    stroke-width="2"
-    stroke-linecap="round"
-    stroke-linejoin="round"
-  >
-    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+  <svg class="disc" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <defs>
+      <clipPath id="disc-outline"><circle cx="12" cy="12" r="10"></circle></clipPath>
+      <mask id="disc-phase" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+        <rect width="24" height="24" fill="#fff"></rect>
+        <circle class="bite" cx="17.5" cy="8" r="8.6" fill="#000"></circle>
+      </mask>
+    </defs>
+    <g mask="url(#disc-phase)">
+      <g clip-path="url(#disc-outline)">
+        {lines.map((y) => <rect x="1" y={y} width="22" height="2.1" />)}
+      </g>
+    </g>
   </svg>
 </button>
 
 <style>
   .theme-toggle {
-    background: none;
+    width: 44px;
+    height: 44px;
     border: none;
+    border-radius: 50%;
+    background: none;
     color: var(--text-secondary);
     cursor: pointer;
-    padding: 13px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -58,24 +38,39 @@
     color: var(--text);
   }
 
-  .icon-sun,
-  .icon-moon {
-    display: none;
+  .disc {
+    display: block;
+    width: 22px;
+    height: 22px;
   }
 </style>
 
 <style is:global>
-  [data-theme='dark'] .icon-sun {
-    display: block;
+  /* The bite slides off the disc to turn the moon into a sun */
+  .disc .bite,
+  html.theme-switching .disc .bite {
+    transition: transform 0.6s var(--ease-out) !important;
   }
-  [data-theme='dark'] .icon-moon {
-    display: none;
+
+  [data-theme='light'] .disc .bite {
+    transform: translate(16px, -14px);
   }
-  [data-theme='light'] .icon-sun {
-    display: none;
+
+  @media (hover: hover) {
+    .theme-toggle:hover .bite {
+      transform: translate(2.5px, -2px);
+    }
+
+    [data-theme='light'] .theme-toggle:hover .bite {
+      transform: translate(11px, -9.5px);
+    }
   }
-  [data-theme='light'] .icon-moon {
-    display: block;
+
+  @media (prefers-reduced-motion: reduce) {
+    .disc .bite,
+    html.theme-switching .disc .bite {
+      transition: none !important;
+    }
   }
 </style>
 

@@ -13,7 +13,7 @@ const themePalette = z.object({
   textSecondary: hexColor,
   textTertiary: hexColor,
   accent: hexColor,
-  accentAlt: hexColor,
+  moss: hexColor,
 });
 
 const projectSchema = z.object({
@@ -26,7 +26,7 @@ const projectSchema = z.object({
   url: z.string().url().optional(),
   stars: z.number().int().nonnegative().optional(),
   liveStars: z.boolean().optional(),
-  label: z.string().min(1).optional(),
+  awesomeList: z.string().min(1).optional(),
 });
 
 const projectTeaserSchema = z.object({
@@ -50,25 +50,41 @@ const skillSchema = z.object({
   items: z.string().min(1),
 });
 
+const line = z.string().min(1);
+
+const settingLines = z.object({
+  replicas: line,
+  stones: line,
+  eyes: line,
+  visible: line,
+  gravity: line,
+  upright: line,
+});
+
+const penguinSchema = z.object({
+  button: z.object({ closed: line, open: line, touched: line }),
+  opened: line,
+  reset: line,
+  changes: settingLines,
+  undone: settingLines,
+  status: z.object({
+    untouched: line,
+    changed: z.array(line).length(6, 'One line per number of changed settings'),
+    restored: line,
+  }),
+});
+
 export const siteConfigSchema = z.object({
   name: z.string().min(1),
   title: z.string().min(1),
   headline: z.string().min(1),
+  intro: z.string().min(1),
   bio: z.string().min(1),
   profileImage: z.string().min(1),
   ogImage: z
     .object({
       path: z.string().regex(/^\/\S+$/, 'Must be a site path'),
       alt: z.string().min(1),
-    })
-    .optional(),
-  mark: z
-    .object({
-      dark: z.string().regex(/^\/\S+\.svg$/, 'Must be a site path to an SVG'),
-      light: z
-        .string()
-        .regex(/^\/\S+\.svg$/, 'Must be a site path to an SVG')
-        .optional(),
     })
     .optional(),
   email: z.string().email(),
@@ -81,6 +97,7 @@ export const siteConfigSchema = z.object({
     ]),
   }),
   about: z.object({
+    headline: z.string().min(1).optional(),
     image: z.string().min(1),
     text: z.string().min(1),
   }),
@@ -92,6 +109,7 @@ export const siteConfigSchema = z.object({
     heading: z.string().min(1),
     description: z.string().min(1),
   }),
+  penguin: penguinSchema,
   theme: z.object({
     dark: themePalette,
     light: themePalette,

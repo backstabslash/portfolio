@@ -9,5 +9,7 @@ export default defineConfig({
   },
   use: {
     baseURL: 'http://localhost:4321',
+    // CI has no GPU, and drawing the moving penguin in software starves the page
+    contextOptions: { reducedMotion: 'reduce' },
   },
 });

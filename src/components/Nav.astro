@@ -1,13 +1,13 @@
 ---
 import ThemeToggle from './ThemeToggle.astro';
 import config from '../../site.config';
+
+const [first, last] = config.name.toLowerCase().split(' ');
 ---
 
-<nav class="nav" id="nav">
+<nav class="nav top" id="nav">
   <a href="/" class="nav-logo">
-    {config.name.split(' ')[0].toLowerCase()}<span>&#92;</span>{
-      config.name.split(' ')[1]?.toLowerCase()
-    }
+    <b>{first}<i>&#92;</i>{last}</b>
   </a>
 
   <button
@@ -36,71 +36,116 @@ import config from '../../site.config';
       )
     }
   </div>
+
+  <svg class="wire" id="nav-wire" aria-hidden="true"><path></path><path class="swell"></path></svg>
 </nav>
 
 <style>
+  /* On the content grid, with one wire under it. The swell in the wire marks the section you are in */
   .nav {
     position: fixed;
     top: 0;
     left: 0;
     right: 0;
     z-index: 100;
-    padding: 16px 48px;
+    height: 68px;
+    padding: 0 max(48px, calc((100vw - var(--max-width)) / 2 + 48px));
     display: flex;
     align-items: center;
     justify-content: space-between;
-    background: color-mix(in srgb, var(--bg) 70%, transparent);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border-bottom: 1px solid var(--border);
   }
 
-  /* Dark project screenshots scrolling under a 70% light nav turn it grey */
-  :global([data-theme='light']) .nav {
+  .nav::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
     background: color-mix(in srgb, var(--bg) 90%, transparent);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+
+  .nav.top:not(.menu-open)::before {
+    opacity: 0;
+    transition: opacity 0.25s;
   }
 
   .nav-logo {
-    font-weight: 600;
-    font-size: 16px;
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 17px;
     color: var(--text);
     letter-spacing: -0.01em;
   }
 
-  .nav-logo span {
-    color: var(--text-tertiary);
+  .nav-logo b {
+    font-weight: 600;
+  }
+
+  .nav-logo i {
+    font-style: normal;
     font-weight: 400;
-    opacity: 0.6;
+    color: var(--text-tertiary);
+    margin: 0 1px;
   }
 
   .nav-links {
     display: flex;
-    gap: 32px;
+    gap: 4px;
     align-items: center;
   }
 
   .nav-links a {
+    display: grid;
+    place-items: center;
+    min-height: 44px;
+    padding: 0 14px;
     color: var(--text-secondary);
-    font-size: 14px;
-    font-weight: 400;
+    font-size: 15px;
+    font-weight: 500;
     transition: color 0.2s;
   }
 
-  .nav-links a:hover {
+  .nav-links a:is(:hover, [aria-current]) {
     color: var(--text);
   }
 
-  .nav-cta {
-    padding: 8px 20px;
-    border: 1px solid var(--accent);
-    color: var(--accent) !important;
-    font-family: var(--font-mono);
-    font-size: 13px;
-    transition: background 0.2s;
+  .nav-links .nav-cta {
+    position: relative;
+    isolation: isolate;
+    min-height: 42px;
+    margin-left: 14px;
+    padding: 0 20px 4px;
+    border-radius: 12px;
+    font: 600 15px/1 var(--font-body);
+    color: var(--text);
+    transition: transform 0.12s var(--ease-out);
   }
 
-  .nav-cta:hover {
-    background: color-mix(in srgb, var(--accent) 12%, transparent);
+  .nav-cta::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--text-tertiary);
+    -webkit-mask: var(--stone-lines) 0 0 / 100% 100% no-repeat;
+    mask: var(--stone-lines) 0 0 / 100% 100% no-repeat;
+    transition: background-color 0.2s;
+  }
+
+  .nav-cta:focus-visible::before {
+    background: var(--text);
+  }
+
+  @media (hover: hover) {
+    .nav-cta:hover::before {
+      background: var(--text);
+    }
+  }
+
+  .nav :global(:is(a, button):active) {
+    transform: scale(0.97);
   }
 
   .nav-mobile-toggle {
@@ -111,10 +156,10 @@ import config from '../../site.config';
     background: none;
     border: none;
     cursor: pointer;
-    /* 44px tap target, negative margin keeps the icon where it was */
+    /* 44px tap target, negative margin lines the icon up with the content */
     height: 44px;
     padding: 0 10px;
-    margin: -10px -6px;
+    margin-right: -10px;
   }
 
   .nav-mobile-toggle span {
@@ -127,9 +172,31 @@ import config from '../../site.config';
       opacity 0.3s;
   }
 
+  .wire {
+    position: absolute;
+    left: 0;
+    bottom: -1px;
+    width: 100%;
+    height: 14px;
+    overflow: visible;
+    pointer-events: none;
+  }
+
+  .wire path {
+    fill: none;
+    stroke: var(--border);
+    stroke-width: 1;
+  }
+
+  .wire .swell {
+    stroke: var(--accent);
+    stroke-width: 1.5;
+  }
+
   @media (max-width: 768px) {
     .nav {
-      padding: 16px 24px;
+      height: 60px;
+      padding: 0 24px;
     }
 
     .nav-logo {
@@ -153,15 +220,24 @@ import config from '../../site.config';
       flex-direction: column;
       align-items: center;
       justify-content: safe center;
-      gap: clamp(0px, 8dvh - 26px, 28px);
+      gap: clamp(0px, 8dvh - 26px, 20px);
       background: var(--bg);
     }
 
     .nav-links a {
-      display: grid;
-      place-items: center;
-      min-height: 44px;
-      font-size: 18px;
+      font-size: 20px;
+    }
+
+    .nav-links .nav-cta {
+      min-height: 48px;
+      margin-left: 0;
+      padding: 0 28px 5px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .nav :global(*) {
+      transition: none !important;
     }
   }
 </style>
@@ -169,9 +245,17 @@ import config from '../../site.config';
 <style is:global>
   .nav.menu-open {
     bottom: 0;
-    background: var(--bg);
-    border-bottom: none;
+    height: auto;
     align-items: flex-start;
+    background: var(--bg);
+  }
+
+  .nav.menu-open .wire {
+    display: none;
+  }
+
+  .nav.menu-open :is(.nav-logo, .nav-mobile-toggle) {
+    margin-top: 8px;
   }
 
   .nav.menu-open .nav-links {
@@ -206,6 +290,7 @@ import config from '../../site.config';
     const links = document.getElementById('nav-links');
     if (!nav || !toggle || !links) return;
 
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const mobile = window.matchMedia('(max-width: 768px)');
 
     function setMenu(open) {
@@ -217,6 +302,12 @@ import config from '../../site.config';
       });
     }
 
+    nav.querySelector('.nav-logo').addEventListener('click', (event) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+      event.preventDefault();
+      setMenu(false);
+      window.scrollTo({ top: 0, behavior: reducedMotion.matches ? 'instant' : 'smooth' });
+    });
     toggle.addEventListener('click', () => setMenu(!nav.classList.contains('menu-open')));
     document.addEventListener('keydown', (event) => {
       if (event.key === 'Escape' && nav.classList.contains('menu-open')) {
@@ -234,4 +325,85 @@ import config from '../../site.config';
     });
     mobile.addEventListener('change', () => setMenu(false));
   })();
+</script>
+
+<script is:inline>
+  document.addEventListener('DOMContentLoaded', () => {
+    const nav = document.getElementById('nav');
+    const [wire, swell] = document.getElementById('nav-wire').children;
+    const logo = nav.querySelector('.nav-logo b');
+    const links = [...nav.querySelectorAll('.nav-links a[href^="#"]')];
+    const sections = links.map((link) => document.querySelector(link.hash));
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const mobile = window.matchMedia('(max-width: 768px)');
+
+    let x = null;
+    let half = 0;
+    let targetX = 0;
+    let targetHalf = 0;
+    let frame = 0;
+    let last = 0;
+
+    function draw() {
+      const left = x - half;
+      const right = x + half;
+      const curve = half * 0.5;
+      wire.setAttribute('d', `M0 13H${left}M${right} 13H${nav.clientWidth}`);
+      swell.setAttribute(
+        'd',
+        `M${left} 13C${left + curve} 13 ${x - curve} 7 ${x} 7S${right - curve} 13 ${right} 13`,
+      );
+    }
+
+    function step(now) {
+      const k = 1 - Math.exp(-Math.min(50, now - last) / 90);
+      last = now;
+      x += (targetX - x) * k;
+      half += (targetHalf - half) * k;
+      if (Math.abs(targetX - x) > 0.3 || Math.abs(targetHalf - half) > 0.3) {
+        frame = requestAnimationFrame(step);
+      } else {
+        frame = 0;
+        x = targetX;
+        half = targetHalf;
+      }
+      draw();
+    }
+
+    function update() {
+      nav.classList.toggle('top', window.scrollY <= 8);
+      let current = sections.findLastIndex(
+        (section) => section.getBoundingClientRect().top < window.innerHeight * 0.4,
+      );
+      const pageEnd = document.documentElement.scrollHeight - 4;
+      if (window.scrollY + window.innerHeight >= pageEnd) current = sections.length - 1;
+      links.forEach((link, i) => {
+        if (i === current) link.setAttribute('aria-current', 'true');
+        else link.removeAttribute('aria-current');
+      });
+
+      const marked = current < 0 || mobile.matches ? logo : links[current];
+      const box = marked.getBoundingClientRect();
+      targetX = box.left + box.width / 2;
+      targetHalf = box.width / 2 + 4;
+      if (x === null || reducedMotion.matches) {
+        x = targetX;
+        half = targetHalf;
+        draw();
+      } else if (!frame) {
+        last = performance.now() - 16;
+        frame = requestAnimationFrame(step);
+      }
+    }
+
+    function redraw() {
+      x = null;
+      update();
+    }
+
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', redraw);
+    document.fonts.ready.then(redraw);
+    update();
+  });
 </script>

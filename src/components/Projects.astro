@@ -65,10 +65,6 @@ const projects = await Promise.all(
             )}
           </div>
           <div class="project-body">
-            <div class="project-meta">
-              {project.label && <span>{project.label}</span>}
-              {!!project.stars && <span>{project.stars} stars</span>}
-            </div>
             <h3>{project.title}</h3>
             <p>{project.description}</p>
             <div class="project-tech">
@@ -76,9 +72,31 @@ const projects = await Promise.all(
                 <span>{t}</span>
               ))}
             </div>
-            <div class="project-link">
-              <span>-&gt; {project.url ? 'Live' : 'GitHub'}</span>
-            </div>
+          </div>
+          <div class="project-footer">
+            <span class="project-link">-&gt; {project.url ? 'Live' : 'GitHub'}</span>
+            {project.awesomeList && (
+              <span class="project-awesome">
+                <svg viewBox="29 -47 586 304" aria-hidden="true">
+                  <path
+                    fill="currentColor"
+                    d="M614.2 91l-150-137.6-21.1 23L568.1 91H75.4l125-114.7-21.1-23L29.3 91h-.1v90.7c0 41 39.5 74.4 88 74.4h92.5c48.5 0 88-33.4 88-74.4v-59.6h48v59.6c0 41 39.5 74.4 88 74.4h92.5c48.5 0 88-33.4 88-74.4V91z"
+                  />
+                </svg>
+                {project.awesomeList}
+              </span>
+            )}
+            {!!project.stars && (
+              <span class="project-stars">
+                <svg viewBox="0 0 11 11" shape-rendering="crispEdges" aria-hidden="true">
+                  <path
+                    fill="currentColor"
+                    d="M5 0h1v1h-1zM5 1h1v1h-1zM4 2h3v1h-3zM4 3h3v1h-3zM0 4h11v1h-11zM1 5h9v1h-9zM2 6h7v1h-7zM2 7h7v1h-7zM2 8h3v1h-3zM6 8h3v1h-3zM1 9h3v1h-3zM7 9h3v1h-3zM1 10h1v1h-1zM9 10h1v1h-1z"
+                  />
+                </svg>
+                {project.stars}
+              </span>
+            )}
           </div>
         </a>
       ))
@@ -113,9 +131,9 @@ const projects = await Promise.all(
                 <span>{t}</span>
               ))}
             </div>
-            <div class="project-link">
-              <span>-&gt; GitHub</span>
-            </div>
+          </div>
+          <div class="project-footer">
+            <span class="project-link">-&gt; GitHub</span>
           </div>
         </a>
       )
@@ -133,6 +151,8 @@ const projects = await Promise.all(
   .project-card {
     background: var(--card);
     border: 1px solid var(--border);
+    border-radius: 22px;
+    overflow: hidden;
     transition:
       background 0.25s,
       border-color 0.25s,
@@ -230,7 +250,7 @@ const projects = await Promise.all(
   }
 
   .project-body {
-    padding: 24px;
+    padding: 20px 24px 24px;
     display: flex;
     flex-direction: column;
     flex: 1;
@@ -249,9 +269,10 @@ const projects = await Promise.all(
 
   .project-card h3 {
     font-size: 22px;
-    font-weight: 600;
-    letter-spacing: -0.01em;
-    margin-bottom: 10px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    margin-bottom: 14px;
   }
 
   .project-card p {
@@ -267,7 +288,6 @@ const projects = await Promise.all(
     display: flex;
     flex-wrap: wrap;
     gap: 6px;
-    margin-bottom: 16px;
   }
 
   .project-tech span {
@@ -277,14 +297,52 @@ const projects = await Promise.all(
     background: color-mix(in srgb, var(--accent) 12%, transparent);
     color: var(--accent);
     border: 1px solid color-mix(in srgb, var(--accent) 15%, transparent);
+    border-radius: 999px;
   }
 
-  .project-link {
+  .project-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 20px;
+    padding: 13px 24px;
+    border-top: 1px solid var(--border);
     font-family: var(--font-mono);
     font-size: 13px;
     color: var(--text-tertiary);
+  }
+
+  .project-link {
+    margin-right: auto;
     transition: color 0.2s;
-    margin-top: auto;
+  }
+
+  /* Glasses and pink come from the Awesome logo, not the site theme */
+  .project-awesome {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #fc60a8;
+  }
+
+  :global([data-theme='light']) .project-awesome {
+    color: #b3165f;
+  }
+
+  .project-awesome svg,
+  .project-stars svg {
+    height: 11px;
+  }
+
+  .project-stars {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--text-secondary);
+  }
+
+  .project-stars svg {
+    color: var(--accent);
   }
 
   .project-card:hover .project-link {
@@ -294,6 +352,13 @@ const projects = await Promise.all(
   @media (max-width: 768px) {
     .projects-grid {
       grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .project-awesome {
+      order: 1;
+      flex-basis: 100%;
     }
   }
 </style>

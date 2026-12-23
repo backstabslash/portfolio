@@ -1,0 +1,73 @@
+---
+interface Props {
+  stones: 1 | 2 | 3 | 4;
+}
+
+const { stones } = Astro.props;
+const lines = `cairn-lines-${stones}`;
+const outlines = [
+  'M1 44L4 35L15 30L30 29L41 34L47 41L46 45H2Z',
+  'M13 26L15 20L24 17L36 18L43 23L42 27H14Z',
+  'M5 14L8 9L19 6L31 7L38 11L37 15H6Z',
+  'M17 3L20 -1L28 -3L34 0L35 4H18Z',
+];
+const sprout =
+  'M27 -3V-10M27 -9C22 -10 19 -13 19 -16C24 -17 27 -14 27 -9C27 -14 30 -17 35 -16C35 -12 32 -9 27 -9Z';
+---
+
+<div class="cairn" aria-hidden="true">
+  <svg width="52" height="60" viewBox="0 -14 52 60">
+    <defs>
+      <pattern id={lines} width="60" height="3" patternUnits="userSpaceOnUse">
+        <rect width="60" height="2.1" fill="var(--text-secondary)"></rect>
+      </pattern>
+    </defs>
+    {
+      outlines
+        .slice(0, stones)
+        .map((outline, i) => <path d={outline} fill={`url(#${lines})`} style={`--i: ${i}`} />)
+    }
+    {stones === outlines.length && <path class="sprout" d={sprout} style={`--i: ${stones}`} />}
+  </svg>
+</div>
+
+<style>
+  .cairn {
+    max-width: min(1104px, 100% - 96px);
+    margin: 0 auto;
+    border-bottom: 1px solid var(--border);
+    line-height: 0;
+  }
+
+  svg {
+    overflow: visible;
+    margin-bottom: -1px;
+  }
+
+  path {
+    transition: transform 0.7s var(--ease-out);
+  }
+
+  .sprout {
+    fill: var(--accent);
+    stroke: var(--accent);
+    stroke-width: 1.2;
+  }
+
+  /* gravity: false in penguin.yaml lifts these stones too */
+  :global([data-gravity='false']) path {
+    transform: translateY(calc(-5px - var(--i) * 4px));
+  }
+
+  @media (max-width: 768px) {
+    .cairn {
+      max-width: calc(100% - 48px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    path {
+      transition: none;
+    }
+  }
+</style>

@@ -3,7 +3,7 @@
 [![Built with Astro](https://img.shields.io/badge/built%20with-Astro-ff5d01.svg?logo=astro)](https://astro.build)
 [![CV](https://img.shields.io/badge/cv-pdf-d90429.svg)](https://backstabslash.com/cv.pdf)
 
-A config-driven developer portfolio built with Astro. Dark/light theme, interactive particle background, zero runtime JS (except particles). Deploy to Kubernetes or any static host.
+A config-driven developer portfolio built with Astro. Dark/light theme, an interactive WebGL penguin, no runtime framework. Deploy to Kubernetes or any static host.
 
 ## Quick start
 
@@ -21,23 +21,24 @@ Edit `site.config.ts` with your info, that's the only file you need to change.
 
 All content lives in `site.config.ts`:
 
-| Field           | Type   | Description                                                                              |
-| --------------- | ------ | ---------------------------------------------------------------------------------------- |
-| `name`          | string | Your full name                                                                           |
-| `title`         | string | Job title / tagline                                                                      |
-| `headline`      | string | Hero section headline                                                                    |
-| `bio`           | string | Short bio paragraph                                                                      |
-| `profileImage`  | string | Path to profile photo, e.g. `/images/profile.jpg`                                        |
-| `mark`          | object | Optional personal SVG shown at the photo's corner: `{ dark, light? }`                    |
-| `email`         | string | Contact email                                                                            |
-| `links`         | object | `github`, `linkedin`, `resume` (URL, or a path like `/cv.pdf`)                           |
-| `about`         | object | `image` path and `text` (supports `\n\n` for paragraphs)                                 |
-| `skills`        | array  | `{ label, items }` skill groups                                                          |
-| `projects`      | array  | `{ title, description, image, tech, github, url?, stars?, label? }`                      |
-| `projectTeaser` | object | Optional placeholder card: `{ label, title, description, prompt, output, tech, github }` |
-| `work`          | array  | `{ title, description, tag }` professional work items                                    |
-| `contact`       | object | `heading` and `description` for the contact section                                      |
-| `theme`         | object | `dark` and `light` palettes (hex), each with its own `accent` and `accentAlt`            |
+| Field           | Type   | Description                                                                                  |
+| --------------- | ------ | -------------------------------------------------------------------------------------------- |
+| `name`          | string | Your full name                                                                               |
+| `title`         | string | Job title / tagline                                                                          |
+| `headline`      | string | Hero section headline                                                                        |
+| `intro`         | string | Hero section paragraph                                                                       |
+| `bio`           | string | Description for search results and link previews                                             |
+| `profileImage`  | string | Path to profile photo, e.g. `/images/profile.jpg`                                            |
+| `email`         | string | Contact email                                                                                |
+| `links`         | object | `github`, `linkedin`, `resume` (URL, or a path like `/cv.pdf`)                               |
+| `about`         | object | `image` path, `headline?` and `text` (`\n\n` splits paragraphs, project titles become links) |
+| `skills`        | array  | `{ label, items }` skill groups                                                              |
+| `projects`      | array  | `{ title, description, image, tech, github, url?, stars?, awesomeList? }`                    |
+| `projectTeaser` | object | Optional placeholder card: `{ label, title, description, prompt, output, tech, github }`     |
+| `work`          | array  | `{ title, description, tag }` professional work items                                        |
+| `contact`       | object | `heading` and `description` for the contact section                                          |
+| `penguin`       | object | What the penguin button, its panel and the footer say                                        |
+| `theme`         | object | `dark` and `light` palettes (hex)                                                            |
 
 ## Images
 
@@ -49,11 +50,9 @@ Drop your images in `src/assets/images/` and reference them in `site.config.ts` 
 | `about.jpg`         | 864x1080px   | About section |
 | Project screenshots | 1048x655px   | Project cards |
 
-## Mark and favicon
+## Favicon and link preview
 
-`mark` is an optional SVG of your own, shown at the bottom-left corner of the hero photo. Put the files in `public/` (e.g. `public/brand/`) and point `mark.dark` and `mark.light` at them. `dark` is used on the dark theme, and `light` on the light theme, falling back to `dark` if omitted. They're served as-is, so CSS animations inside the SVG keep playing. Wrap them in a `prefers-reduced-motion` block that shows the final frame.
-
-The favicon is separate: replace `public/favicon.svg`, `public/favicon-96.png` (search results) and `public/apple-touch-icon.png` (180x180, iOS home screen). Browsers don't run animations in favicons, so use a static version of the mark.
+Replace `public/favicon.svg`, `public/favicon-96.png` (search results), `public/apple-touch-icon.png` (180x180, iOS home screen) and `public/og.png` (1200x630, link preview). Browsers keep the old files for up to a day, so raise the `?v=` number in `src/layouts/Layout.astro` and `ogImage.path` when you do.
 
 ## Resume
 
@@ -63,10 +62,10 @@ Drop the PDF in `public/` (e.g. `public/cv.pdf`) and set `links.resume` to `/cv.
 
 Edit `theme` in `site.config.ts` to change colors. All values are hex colors.
 
-Dark and light palettes are independent - each defines `bg`, `card`, `border`, `text`, and their variants, plus two accents:
+Dark and light palettes are independent. Each defines `bg`, `card`, `border`, `text` and their variants, plus:
 
 - `accent` drives section labels, tech tags, primary buttons, and hover states.
-- `accentAlt` only shows up in the particle background and the moiré dividers, paired with `accent`.
+- `moss` is the sprout on the penguin's stone.
 
 ## Development
 
