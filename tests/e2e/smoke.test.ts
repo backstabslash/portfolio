@@ -12,8 +12,8 @@ test.describe('portfolio smoke tests', () => {
 
   test('link preview image and sitemap resolve', async ({ page, request }) => {
     const ogImage = await page.locator('meta[property="og:image"]').getAttribute('content');
-    expect(ogImage).toBe('https://backstabslash.com/og.png?v=2');
-    expect((await request.get('/og.png?v=2')).ok()).toBe(true);
+    expect(ogImage).toBe('https://backstabslash.com/og.png?v=4');
+    expect((await request.get('/og.png?v=4')).ok()).toBe(true);
     expect(await (await request.get('/sitemap.xml')).text()).toContain('<urlset');
   });
 
@@ -24,6 +24,15 @@ test.describe('portfolio smoke tests', () => {
     await expect(page.locator('#work')).toBeVisible();
     await expect(page.locator('#contact')).toBeVisible();
     await expect(page.locator('.footer')).toBeVisible();
+  });
+
+  test('about links projects and the extra words from the config', async ({ page }) => {
+    for (const [word, url] of [
+      ['goccc', 'https://github.com/backstabslash/goccc'],
+      ...Object.entries(config.about.links ?? {}),
+    ]) {
+      await expect(page.locator('.about-text a', { hasText: word })).toHaveAttribute('href', url);
+    }
   });
 
   test('theme toggle switches theme', async ({ page }) => {
@@ -78,7 +87,7 @@ test('mobile menu isolates the page, closes on Escape and follows section links'
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
   await expect(page.locator('html')).toHaveCSS('scroll-behavior', 'auto');
-  const menu = page.getByRole('button', { name: 'Menu' });
+  const menu = page.locator('#nav-toggle');
   await menu.click();
   await expect(menu).toHaveAttribute('aria-expanded', 'true');
   await expect(page.locator('main')).toHaveJSProperty('inert', true);
@@ -151,6 +160,17 @@ test('the penguin can be changed, undone, and put back from the footer', async (
   await page.getByRole('button', { name: 'Put it back' }).click();
   await expect(canvas).toHaveAccessibleName(/one stone/);
   await expect(page.locator('#penguin-status')).toHaveText(penguin.status.restored);
+});
+
+test('an unknown address gets a 404 page that leads home', async ({ page }) => {
+  const response = await page.goto('/nope');
+  expect(response!.status()).toBe(404);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(config.notFound.heading);
+  await expect(page.getByAltText(config.notFound.imageAlt).filter({ visible: true })).toHaveCount(
+    1,
+  );
+  await page.getByRole('link', { name: config.notFound.button }).click();
+  await expect(page.locator('.hero')).toBeVisible();
 });
 
 test('the page works without WebGL', async ({ page }) => {

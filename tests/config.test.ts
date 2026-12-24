@@ -19,6 +19,7 @@ const validConfig = {
     text: 'About me text here.',
   },
   skills: [{ label: 'Languages', items: 'TypeScript, Go' }],
+  headings: { work: 'Work', projects: 'Projects' },
   projects: [
     {
       title: 'Project One',
@@ -38,6 +39,14 @@ const validConfig = {
   contact: {
     heading: 'Get in touch',
     description: 'Open to new opportunities.',
+  },
+  notFound: {
+    heading: 'Not found',
+    text: 'No page here.',
+    button: 'Home',
+    image: '/images/not-found.png',
+    imageLight: '/images/not-found-light.png',
+    imageAlt: 'Nothing',
   },
   penguin: {
     button: { closed: 'Closed', open: 'Open', touched: 'Touched' },
@@ -77,6 +86,8 @@ const validConfig = {
       textSecondary: '#9898a6',
       textTertiary: '#6a6a78',
       accent: '#10b981',
+      accentFill: '#10b981',
+      onAccentFill: '#0a0a0f',
       moss: '#10b981',
     },
     light: {
@@ -90,6 +101,8 @@ const validConfig = {
       textSecondary: '#5a5a65',
       textTertiary: '#8a8a95',
       accent: '#2563eb',
+      accentFill: '#2563eb',
+      onAccentFill: '#ffffff',
       moss: '#10b981',
     },
   },

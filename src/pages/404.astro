@@ -1,0 +1,74 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import config from '../../site.config';
+import { resolveImage } from '../lib/images';
+
+const { notFound } = config;
+const shots = [
+  { theme: 'shot-dark', src: notFound.image },
+  { theme: 'shot-light', src: notFound.imageLight },
+];
+---
+
+<Layout title={`${notFound.heading} - ${config.name}`}>
+  <main>
+    <div class="penguin">
+      {
+        shots.map(({ theme, src }) => (
+          <Image
+            class={theme}
+            src={resolveImage(src)}
+            alt={notFound.imageAlt}
+            widths={[620, 1240]}
+            sizes="(max-width: 620px) 100vw, 620px"
+            formats={['avif', 'webp']}
+            loading="lazy"
+          />
+        ))
+      }
+    </div>
+    <h1>{notFound.heading}</h1>
+    <p>{notFound.text}</p>
+    <a href="/" class="btn-primary">{notFound.button}</a>
+  </main>
+</Layout>
+
+<style>
+  main {
+    min-height: 100svh;
+    padding: 24px;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    text-align: center;
+  }
+
+  .penguin {
+    width: min(620px, 100vw, 62svh);
+    mask-image: radial-gradient(closest-side, #000 80%, transparent);
+  }
+
+  h1 {
+    margin-top: 8px;
+    font-family: var(--font-display);
+    -webkit-text-stroke: var(--display-stroke);
+    font-size: clamp(35px, 5.3vw, 64px);
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  p {
+    margin: 16px 0 34px;
+    font-size: 18px;
+    color: var(--text-secondary);
+    text-wrap: balance;
+  }
+
+  :global([data-theme='dark']) .shot-light,
+  :global([data-theme='light']) .shot-dark {
+    display: none;
+  }
+</style>

@@ -34,10 +34,11 @@ import config from '../../site.config';
   h2 {
     margin-bottom: 18px;
     font-family: var(--font-display);
-    font-size: clamp(40px, 5vw, 68px);
+    -webkit-text-stroke: var(--display-stroke);
+    font-size: clamp(42px, 5.3vw, 72px);
     font-weight: 400;
     line-height: 1;
-    letter-spacing: -0.015em;
+    letter-spacing: -0.02em;
     text-wrap: balance;
   }
 
@@ -57,8 +58,8 @@ import config from '../../site.config';
   @media (max-width: 1100px) {
     .contact {
       min-height: 0;
-      padding-block: 30px 0;
-      scroll-margin-top: 60px;
+      padding-block: 56px 0;
+      scroll-margin-top: 36px;
       display: flex;
       flex-direction: column;
     }

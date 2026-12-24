@@ -31,7 +31,7 @@ const projects = await Promise.all(
 ---
 
 <section tabindex="-1" id="projects">
-  <h2 class="section-label"><span>[</span> Projects <span>]</span></h2>
+  <h2 class="section-title">{config.headings.projects}</h2>
   <div class="projects-grid">
     {
       projects.map((project) => (
@@ -77,12 +77,7 @@ const projects = await Promise.all(
             <span class="project-link">-&gt; {project.url ? 'Live' : 'GitHub'}</span>
             {project.awesomeList && (
               <span class="project-awesome">
-                <svg viewBox="29 -47 586 304" aria-hidden="true">
-                  <path
-                    fill="currentColor"
-                    d="M614.2 91l-150-137.6-21.1 23L568.1 91H75.4l125-114.7-21.1-23L29.3 91h-.1v90.7c0 41 39.5 74.4 88 74.4h92.5c48.5 0 88-33.4 88-74.4v-59.6h48v59.6c0 41 39.5 74.4 88 74.4h92.5c48.5 0 88-33.4 88-74.4V91z"
-                  />
-                </svg>
+                <i class="glasses" />
                 {project.awesomeList}
               </span>
             )}
@@ -268,10 +263,12 @@ const projects = await Promise.all(
   }
 
   .project-card h3 {
-    font-size: 22px;
-    font-weight: 700;
-    line-height: 1.2;
-    letter-spacing: -0.02em;
+    font-family: var(--font-display);
+    -webkit-text-stroke: var(--display-stroke);
+    font-size: clamp(25px, 2.45vw, 30px);
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
     margin-bottom: 14px;
   }
 
@@ -317,19 +314,21 @@ const projects = await Promise.all(
     transition: color 0.2s;
   }
 
-  /* Glasses and pink come from the Awesome logo, not the site theme */
   .project-awesome {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    color: #fc60a8;
+    color: var(--awesome);
   }
 
-  :global([data-theme='light']) .project-awesome {
-    color: #b3165f;
+  .glasses {
+    height: 11px;
+    aspect-ratio: 586 / 304;
+    background: currentColor;
+    -webkit-mask: var(--glasses) 0 0 / 100% 100% no-repeat;
+    mask: var(--glasses) 0 0 / 100% 100% no-repeat;
   }
 
-  .project-awesome svg,
   .project-stars svg {
     height: 11px;
   }

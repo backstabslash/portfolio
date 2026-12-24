@@ -3,15 +3,15 @@ import { defineConfig } from './src/lib/config';
 export default defineConfig({
   name: 'Tymofii Striukov',
   title: 'DevOps & AI Platform Engineer',
-  headline: 'Building tools that make engineers ship faster',
+  headline: 'Building agents into tools engineers want to use',
   intro:
     '3 years at Pipedrive, building developer tools, AI products and infrastructure for a 300+ engineer organization.',
   bio: 'DevOps and AI Platform Engineer with 3 years at Pipedrive. Building developer tools, AI products, and infrastructure for a 300+ engineer organization.',
 
   profileImage: '/images/profile.jpg',
   ogImage: {
-    path: '/og.png?v=2',
-    alt: 'Tymofii Striukov, DevOps & AI Platform Engineer: Building tools that make engineers ship faster',
+    path: '/og.png?v=4',
+    alt: 'Tymofii Striukov, DevOps & AI Platform Engineer: Building agents into tools engineers want to use',
   },
   email: 'tymofii.striukov@gmail.com',
 
@@ -23,8 +23,9 @@ export default defineConfig({
 
   about: {
     image: '/images/about.jpg',
-    headline: 'I build the tools I wish I had.',
-    text: 'Curiosity about what a Claude Code habit really costs turned into goccc. A painful 40-file agent diff turned into moire. Even this site runs on a self-hosted k3s cluster, next to a few other side projects.\n\nStarted in DevOps, keeping CI/CD pipelines and Kubernetes clusters happy, then drifted toward the tools engineers touch every day. These days that mostly means coding agents: plugins, skills, evals, and a fair amount of arguing with prompts.',
+    headline: 'I build the tools I wish I had',
+    text: 'Curiosity about what a Claude Code habit really costs turned into goccc. A painful 40‑file agent diff turned into moire. Even this site runs on my own k3s cluster on a VPS, alongside other things I built and a few I just wanted to host myself.\n\nStarted in DevOps, keeping CI/CD pipelines and Kubernetes clusters happy, then drifted toward the tools engineers touch every day. These days that mostly means coding agents: plugins, skills, evals, and a fair amount of arguing with prompts.\n\nAfter hours I build crypto tools with friends and watch horror films nobody else wants to sit through. Start with November: with a little help from the devil, Estonian villagers bring old tools to life to do their work, then spend all their time keeping them busy. I relate.',
+    links: { November: 'https://letterboxd.com/film/november-2017/' },
   },
 
   skills: [
@@ -41,6 +42,8 @@ export default defineConfig({
     { label: 'CI/CD & GitOps', items: 'GitHub Actions, Jenkins, Argo CD, Renovate' },
     { label: 'Observability', items: 'OpenTelemetry, Prometheus, Grafana, Loki, Langfuse' },
   ],
+
+  headings: { work: 'In production', projects: 'Out of curiosity' },
 
   projects: [
     {
@@ -90,7 +93,7 @@ export default defineConfig({
     {
       title: 'Automating pull request approvals in production',
       description:
-        'Built Pipedrive’s AI approval gate from scratch. Combined deterministic risk checks with LLM verdicts, per-repository policies, a kill switch, and backtesting against real merged PRs.',
+        'Built the pipeline that decides when an AI-reviewed PR can skip human review. Deterministic checks map the change’s risk, blast radius and past incidents, then an LLM investigates the diff and approves or escalates. Hundreds of PRs a month pass, merging about 60% faster on average.',
       tag: 'AI platform',
     },
     {
@@ -106,7 +109,7 @@ export default defineConfig({
       tag: 'Applied AI',
     },
     {
-      title: 'Getting 300+ engineers to adopt AI-assisted development',
+      title: 'Bringing AI-assisted development to over 300 engineers',
       description:
         'Led adoption to 90%+ weekly usage through 30+ hands-on training sessions, pair programming, and an internal usage dashboard. Presented the practices at the CTO All-Hands.',
       tag: 'Engineering leadership',
@@ -129,6 +132,15 @@ export default defineConfig({
     heading: 'Let’s work together',
     description:
       'Open to AI Platform, Developer Productivity, and DevOps roles. Based in Tallinn, open to relocating within the EU.',
+  },
+
+  notFound: {
+    heading: 'There is no page here',
+    text: 'The penguin says there never was. It would say that.',
+    button: 'Back to the homepage',
+    image: '/images/not-found.png',
+    imageLight: '/images/not-found-light.png',
+    imageAlt: 'An invisible penguin: only its eyes, its feet and the stone on its head show',
   },
 
   penguin: {
@@ -181,6 +193,8 @@ export default defineConfig({
       textSecondary: '#a8acac',
       textTertiary: '#979b9c',
       accent: '#7fc552',
+      accentFill: '#7fc552',
+      onAccentFill: '#0e1011',
       moss: '#7fc552',
     },
     light: {
@@ -194,6 +208,8 @@ export default defineConfig({
       textSecondary: '#484b4d',
       textTertiary: '#595c5d',
       accent: '#336b14',
+      accentFill: '#5fb531',
+      onAccentFill: '#15191b',
       moss: '#4b9422',
     },
   },

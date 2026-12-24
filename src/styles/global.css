@@ -45,11 +45,13 @@
 }
 
 @font-face {
-  font-family: 'Faculty Glyphic';
+  font-family: 'Old Standard';
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url('/fonts/faculty-glyphic-latin.woff2') format('woff2');
+  src: url('/fonts/old-standard-latin.woff2') format('woff2');
+  /* its plus sign is oversized, so that one comes from Spline Sans */
+  unicode-range: U+0000-002A, U+002C-10FFFF;
 }
 
 *,
@@ -63,21 +65,27 @@
 :root {
   --font-body: 'Spline Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: 'Spline Sans Mono', monospace;
-  --font-display: 'Faculty Glyphic', var(--font-body);
+  --font-display: 'Old Standard', 'Spline Sans', serif;
+  /* Old Standard's thin strokes fade on the dark theme and on phones */
+  --display-stroke: 0.014em currentColor;
   --max-width: 1200px;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   /* Buttons are stones: one solid, one drawn in lines. Masks, so the theme colours them */
   --stone-solid: url("data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 50%22 preserveAspectRatio=%22none%22><defs><mask id='g' maskUnits='userSpaceOnUse' x='0' y='0' width='200' height='50'><rect width='200' height='50' fill='%23fff'/><rect width='200' y='36.5' height='0.8' fill='%23000'/><rect width='200' y='39.8' height='1.2' fill='%23000'/><rect width='200' y='43.1' height='1.6' fill='%23000'/><rect width='200' y='46.4' height='1.9' fill='%23000'/></mask></defs><g mask='url%28%23g%29'><polygon points='3,31 8,11 24,3 118,1 181,5 195,16 197,34 187,47 96,49 15,47' stroke='%23000' stroke-width='3' stroke-linejoin='round' vector-effect='non-scaling-stroke'/></g></svg>");
   --stone-lines: url("data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 50%22 preserveAspectRatio=%22none%22><defs><clipPath id='c'><polygon points='4,17 17,5 82,2 176,3 192,12 197,30 190,45 104,49 22,48 6,37'/></clipPath></defs><g clip-path='url%28%23c%29'><rect width='200' y='36.5' height='0.8'/><rect width='200' y='39.8' height='1.2'/><rect width='200' y='43.1' height='1.6'/><rect width='200' y='46.4' height='1.9'/></g><polygon points='4,17 17,5 82,2 176,3 192,12 197,30 190,45 104,49 22,48 6,37' fill='none' stroke='%23000' stroke-width='1.6' stroke-linejoin='round' vector-effect='non-scaling-stroke'/></svg>");
   --sprout: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 24'><path d='M14 24V12h2v12zM15 13C8 12 3 8 3 3c7-1 12 3 12 10zM15 12c0-6 4-10 12-10 0 5-5 9-12 10z'/></svg>");
+  /* Glasses and pink come from the Awesome logo, not the site theme */
+  --glasses: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='29 -47 586 304' preserveAspectRatio='none'><path d='M614.2 91l-150-137.6-21.1 23L568.1 91H75.4l125-114.7-21.1-23L29.3 91h-.1v90.7c0 41 39.5 74.4 88 74.4h92.5c48.5 0 88-33.4 88-74.4v-59.6h48v59.6c0 41 39.5 74.4 88 74.4h92.5c48.5 0 88-33.4 88-74.4V91z'/></svg>");
 }
 
 [data-theme='light'] {
   color-scheme: light;
+  --awesome: #b3165f;
 }
 
 [data-theme='dark'] {
   color-scheme: dark;
+  --awesome: #fc60a8;
 }
 
 a,
@@ -132,7 +140,9 @@ img {
 }
 
 section {
-  padding: 84px 48px 72px;
+  padding: 72px 48px 48px;
+  /* the padding alone leaves titles under the fixed header after a jump link */
+  scroll-margin-top: 32px;
   max-width: var(--max-width);
   margin: 0 auto;
 }
@@ -162,18 +172,15 @@ section {
   clip-path: inset(50%);
 }
 
-.section-label {
-  font-family: var(--font-mono);
-  font-size: 12px;
+.section-title {
+  font-family: var(--font-display);
+  -webkit-text-stroke: var(--display-stroke);
+  font-size: clamp(36px, 4.2vw, 51px);
   font-weight: 400;
-  color: var(--text-tertiary);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  margin-bottom: 40px;
-}
-
-.section-label span {
-  color: var(--accent);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  margin-bottom: 28px;
+  text-wrap: balance;
 }
 
 :is(.btn-primary, .btn-secondary) {
@@ -204,11 +211,11 @@ section {
 }
 
 .btn-primary {
-  color: var(--bg);
+  color: var(--on-accent-fill);
 }
 
 .btn-primary::before {
-  background: var(--accent);
+  background: var(--accent-fill);
   -webkit-mask: var(--stone-solid) 0 0 / 100% 100% no-repeat;
   mask: var(--stone-solid) 0 0 / 100% 100% no-repeat;
 }
@@ -220,7 +227,7 @@ section {
   bottom: calc(100% - 3px);
   width: 26px;
   height: 21px;
-  background: var(--accent);
+  background: var(--accent-fill);
   -webkit-mask: var(--sprout) 0 0 / 100% 100% no-repeat;
   mask: var(--sprout) 0 0 / 100% 100% no-repeat;
   transform: scale(0);
@@ -273,7 +280,8 @@ html.theme-switching *::after {
 
 @media (max-width: 1100px) {
   section {
-    padding-block: 64px 56px;
+    padding-block: 56px 40px;
+    scroll-margin-top: 36px;
   }
 
   .stage {

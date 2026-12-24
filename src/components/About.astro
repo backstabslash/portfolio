@@ -3,34 +3,38 @@ import { Image } from 'astro:assets';
 import config from '../../site.config';
 import { resolveImage } from '../lib/images';
 
-const projectUrls = new Map(config.projects.map((p) => [p.title, p.url ?? p.github]));
-const projectTitles = [...projectUrls.keys()].map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
-const titlePattern = new RegExp(`\\b(${projectTitles.join('|')})\\b`);
+const linkUrls = new Map([
+  ...config.projects.map((p) => [p.title, p.url ?? p.github] as const),
+  ...Object.entries(config.about.links ?? {}),
+]);
+const awesomeLists = new Map(config.projects.map((p) => [p.title, p.awesomeList]));
+const linkNames = [...linkUrls.keys()].map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+const linkPattern = new RegExp(`\\b(${linkNames.join('|')})\\b`);
 
-// Splitting on a capture group keeps the project names, so they can become links
-const paragraphs = config.about.text.split('\n\n').map((p) => p.split(titlePattern));
+// Splitting on a capture group keeps the names, so they can become links
+const paragraphs = config.about.text.split('\n\n').map((p) => p.split(linkPattern));
 ---
 
 <section tabindex="-1" id="about">
-  <h2 class="section-label"><span>[</span> About <span>]</span></h2>
   <div class="about-grid">
     <div class="about-text">
-      {config.about.headline && <h3>{config.about.headline}</h3>}
+      <h2 class="section-title">{config.about.headline ?? 'About'}</h2>
       {
         paragraphs.map((parts) => (
           <p>
-            {parts.map((part) =>
-              projectUrls.has(part) ? (
+            {parts.map((part) => {
+              const href = linkUrls.get(part);
+              if (!href) return part;
+              return (
                 <a
-                  href={projectUrls.get(part)}
+                  href={href}
+                  class:list={{ awesome: awesomeLists.get(part) }}
                   target="_blank"
                   rel="noopener noreferrer"
                   set:text={part}
                 />
-              ) : (
-                part
-              ),
-            )}
+              );
+            })}
           </p>
         ))
       }
@@ -99,16 +103,6 @@ const paragraphs = config.about.text.split('\n\n').map((p) => p.split(titlePatte
     border-radius: 22px;
   }
 
-  .about-text h3 {
-    font-family: var(--font-display);
-    font-size: clamp(34px, 4vw, 48px);
-    font-weight: 400;
-    line-height: 1.05;
-    letter-spacing: -0.015em;
-    margin-bottom: 20px;
-    text-wrap: balance;
-  }
-
   .about-text p {
     color: var(--text-secondary);
     font-size: 16px;
@@ -122,6 +116,44 @@ const paragraphs = config.about.text.split('\n\n').map((p) => p.split(titlePatte
     text-decoration: underline;
     text-decoration-thickness: 1px;
     text-underline-offset: 3px;
+  }
+
+  .awesome {
+    position: relative;
+  }
+
+  /* Sized for goccc: on hover the glasses drop, one lens over "oc" and one over "cc" */
+  .awesome::after {
+    content: '';
+    position: absolute;
+    left: 0.53em;
+    bottom: 0.2em;
+    width: 2.32em;
+    aspect-ratio: 586 / 304;
+    background: var(--awesome);
+    -webkit-mask: var(--glasses) 0 0 / 100% 100% no-repeat;
+    mask: var(--glasses) 0 0 / 100% 100% no-repeat;
+    transform: translate(-0.28em, -0.88em) scale(0.67);
+    transform-origin: 50% 100%;
+    transition: transform 0.18s var(--ease-out);
+    pointer-events: none;
+  }
+
+  .awesome:focus-visible::after {
+    transform: none;
+  }
+
+  @media (hover: hover) {
+    .awesome:hover::after {
+      transform: none;
+      transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .awesome::after {
+      transition: none !important;
+    }
   }
 
   .about-text a:hover {
@@ -168,21 +200,16 @@ const paragraphs = config.about.text.split('\n\n').map((p) => p.split(titlePatte
     .about-image {
       order: -1;
       align-self: auto;
+      aspect-ratio: 4 / 3;
+    }
+
+    .about-image img {
+      object-position: 62% 5%;
     }
 
     .skills {
       grid-template-columns: 1fr;
       row-gap: 12px;
-    }
-  }
-
-  @media (max-width: 600px) {
-    .about-text p {
-      text-align: justify;
-      text-wrap: wrap;
-      hyphens: auto;
-      -webkit-hyphens: auto;
-      hyphenate-limit-chars: 7 3 3;
     }
   }
 </style>

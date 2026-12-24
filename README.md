@@ -31,12 +31,14 @@ All content lives in `site.config.ts`:
 | `profileImage`  | string | Path to profile photo, e.g. `/images/profile.jpg`                                            |
 | `email`         | string | Contact email                                                                                |
 | `links`         | object | `github`, `linkedin`, `resume` (URL, or a path like `/cv.pdf`)                               |
-| `about`         | object | `image` path, `headline?` and `text` (`\n\n` splits paragraphs, project titles become links) |
+| `about`         | object | `image`, `headline?`, `text` (`\n\n` splits, project names link), `links?` (`{ word: url }`) |
 | `skills`        | array  | `{ label, items }` skill groups                                                              |
+| `headings`      | object | Section titles for `work` and `projects`                                                     |
 | `projects`      | array  | `{ title, description, image, tech, github, url?, stars?, awesomeList? }`                    |
 | `projectTeaser` | object | Optional placeholder card: `{ label, title, description, prompt, output, tech, github }`     |
 | `work`          | array  | `{ title, description, tag }` professional work items                                        |
 | `contact`       | object | `heading` and `description` for the contact section                                          |
+| `notFound`      | object | The 404 page: `heading`, `text`, `button`, and its two images                                |
 | `penguin`       | object | What the penguin button, its panel and the footer say                                        |
 | `theme`         | object | `dark` and `light` palettes (hex)                                                            |
 
@@ -64,7 +66,8 @@ Edit `theme` in `site.config.ts` to change colors. All values are hex colors.
 
 Dark and light palettes are independent. Each defines `bg`, `card`, `border`, `text` and their variants, plus:
 
-- `accent` drives section labels, tech tags, primary buttons, and hover states.
+- `accent` drives work and skill labels, tech tags, and hover states.
+- `accentFill` and `onAccentFill` are the primary button and its text.
 - `moss` is the sprout on the penguin's stone.
 
 ## Development

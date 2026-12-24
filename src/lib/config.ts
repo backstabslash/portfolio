@@ -13,6 +13,8 @@ const themePalette = z.object({
   textSecondary: hexColor,
   textTertiary: hexColor,
   accent: hexColor,
+  accentFill: hexColor,
+  onAccentFill: hexColor,
   moss: hexColor,
 });
 
@@ -100,14 +102,24 @@ export const siteConfigSchema = z.object({
     headline: z.string().min(1).optional(),
     image: z.string().min(1),
     text: z.string().min(1),
+    links: z.record(z.string().min(1), z.string().url()).optional(),
   }),
   skills: z.array(skillSchema).min(1),
+  headings: z.object({ work: line, projects: line }),
   projects: z.array(projectSchema).min(1),
   projectTeaser: projectTeaserSchema.optional(),
   work: z.array(workSchema).min(1),
   contact: z.object({
     heading: z.string().min(1),
     description: z.string().min(1),
+  }),
+  notFound: z.object({
+    heading: line,
+    text: line,
+    button: line,
+    image: line,
+    imageLight: line,
+    imageAlt: line,
   }),
   penguin: penguinSchema,
   theme: z.object({
