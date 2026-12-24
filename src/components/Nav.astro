@@ -41,7 +41,7 @@ const [first, last] = config.name.toLowerCase().split(' ');
 </nav>
 
 <style>
-  /* On the content grid, with one wire under it. The swell in the wire marks the section you are in */
+  /* On the content grid, with one wire under it. The swell in the wire marks the section you are in, and lifts the bar's edge */
   .nav {
     position: fixed;
     top: 0;
@@ -63,6 +63,10 @@ const [first, last] = config.name.toLowerCase().split(' ');
     background: color-mix(in srgb, var(--bg) 90%, transparent);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
+  }
+
+  .nav:not(.menu-open)::before {
+    clip-path: var(--nav-edge);
   }
 
   .nav.top:not(.menu-open)::before {
@@ -343,15 +347,20 @@ const [first, last] = config.name.toLowerCase().split(' ');
     let targetHalf = 0;
     let frame = 0;
     let last = 0;
+    let height = 0;
 
     function draw() {
       const left = x - half;
       const right = x + half;
       const curve = half * 0.5;
-      wire.setAttribute('d', `M0 13H${left}M${right} 13H${nav.clientWidth}`);
-      swell.setAttribute(
-        'd',
-        `M${left} 13C${left + curve} 13 ${x - curve} 7 ${x} 7S${right - curve} 13 ${right} 13`,
+      const swellFrom = (base) =>
+        `${left} ${base}C${left + curve} ${base} ${x - curve} ${base - 10} ${x} ${base - 10}S${right - curve} ${base} ${right} ${base}`;
+      const width = nav.clientWidth;
+      wire.setAttribute('d', `M0 13H${left}M${right} 13H${width}`);
+      swell.setAttribute('d', `M${swellFrom(13)}`);
+      nav.style.setProperty(
+        '--nav-edge',
+        `path('M0 0V${height}L${swellFrom(height)}H${width}V0Z')`,
       );
     }
 
@@ -398,12 +407,14 @@ const [first, last] = config.name.toLowerCase().split(' ');
 
     function redraw() {
       x = null;
+      // The CSS heights: measuring would catch the open menu
+      height = mobile.matches ? 60 : 68;
       update();
     }
 
     window.addEventListener('scroll', update, { passive: true });
     window.addEventListener('resize', redraw);
     document.fonts.ready.then(redraw);
-    update();
+    redraw();
   });
 </script>
